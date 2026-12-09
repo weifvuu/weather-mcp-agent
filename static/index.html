@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a2a">
+  <title>Метеодиалог</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">≈</span>
+      <span>Метеодиалог</span>
+    </div>
+    <span class="source"><span aria-hidden="true"></span>Open-Meteo через MCP</span>
+  </header>
+  <main class="workspace">
+    <section class="conversation" aria-label="Чат">
+      <nav class="sessions" aria-label="Диалоги">
+        <div class="section-head">
+          <h2>Диалоги</h2>
+          <button type="button" class="new" id="new-dialog" aria-label="Новый диалог" title="Новый диалог">+</button>
+        </div>
+        <ul id="dialogs"></ul>
+      </nav>
+      <section class="chat" aria-labelledby="dialog-title">
+        <div class="section-head chat-head">
+          <h1 id="dialog-title">Новый диалог</h1>
+        </div>
+        <div class="transcript" id="transcript" role="log" aria-label="Переписка">
+          <div class="welcome" id="welcome">
+            <div class="weather-icon" aria-hidden="true">☀</div>
+            <h2>Спросите о погоде</h2>
+            <div class="examples">
+              <button type="button">Какая сейчас погода в Екатеринбурге?</button>
+              <button type="button">В Казани завтра дождь или снег?</button>
+            </div>
+          </div>
+          <div id="messages"></div>
+        </div>
+        <div class="input-area">
+          <p id="notice" role="status" hidden></p>
+          <form id="composer">
+            <label class="sr-only" for="question">Вопрос о погоде</label>
+            <textarea id="question" maxlength="2000" rows="2" placeholder="Например, а завтра?" required></textarea>
+            <button type="submit" id="send">Отправить</button>
+          </form>
+        </div>
+      </section>
+    </section>
+    <aside class="diagnostics" aria-labelledby="diagnostic-title">
+      <div class="section-head"><h2 id="diagnostic-title">Диагностика</h2></div>
+      <div id="trace" class="trace">
+        <p class="muted">Выберите ответ, чтобы увидеть вызовы MCP.</p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

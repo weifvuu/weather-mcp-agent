@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+history.json
+.history-*.tmp
+.venv/
+__pycache__/
+.pytest_cache/
